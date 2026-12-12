@@ -25,10 +25,9 @@
       items: [pick('logo', { terms: 'Paid in full' }), pick('kit', { terms: 'Paid in full' })] },
     { title: 'Everyday graphics', note: 'Promotions, posts and flyers, ready to publish.', service: 'Graphics (flyers, social)',
       items: [pick('single'), pick('pack'), pick('flyer')] },
-    { title: 'Monthly support', note: 'Ongoing design each month, or an SI agent trained on your brand.', service: 'Monthly design retainer',
+    { title: 'Monthly support', note: 'Ongoing design support from me, every month.', service: 'Monthly design retainer',
       items: [
-        { name: 'Design retainer', price: 'Quoted', terms: 'to your monthly volume', desc: 'Ongoing graphics, edits and brand updates each month, designed and reviewed by me.' },
-        pick('flyer-agent'), pick('brand-agent'), pick('creative-agent')
+        { name: 'Design retainer', price: 'Quoted', terms: 'to your monthly volume', desc: 'Ongoing graphics, edits and brand updates each month, designed and reviewed by me.' }
       ] },
     { title: 'Edits and updates', note: 'Changes and repairs to files you already have.', service: 'Edits, updates or a file fix',
       items: [
