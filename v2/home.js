@@ -1,39 +1,64 @@
-// v2 homepage: package cards rendered from ../offers.js (the single place prices live).
+// v2 homepage: graphics-only service menu.
+// Prices for identity, graphics and agents come from ../offers.js (the single place they live).
+// File fix prices match ../si-design-file-fix.html; the extra revision round matches ../faq.html.
+// Websites (the Launch Package) are left out on purpose: they belong to Own Your Web.
 (function () {
   'use strict';
-  var o = window.SHOPNASGFX_OFFERS;
-  var host = document.getElementById('package-cards');
   var year = document.getElementById('year');
   if (year) year.textContent = new Date().getFullYear();
-  if (!o || !host) return;
+  var host = document.getElementById('service-groups');
+  var o = window.SHOPNASGFX_OFFERS;
+  if (!host || !o) return;
 
   var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
-  var terms = { logo: 'Paid in full', kit: 'Paid in full', launch: '50% deposit to start' };
+  var byId = {};
+  o.buyToday.forEach(function (t) { byId[t.id] = t; });
+  var pick = function (id, extra) {
+    var t = byId[id]; if (!t) return null;
+    var item = { name: t.name, price: t.price, desc: (t.deliverables || []).join(' '), example: t.example };
+    for (var k in extra) item[k] = extra[k];
+    return item;
+  };
 
-  host.innerHTML = o.buyToday.filter(function (t) { return ['logo', 'kit', 'launch'].indexOf(t.id) !== -1; }).map(function (t) {
-    var links = '';
-    if (t.example) links += '<a class="text-link" href="' + esc(t.example) + '" target="_blank" rel="noopener noreferrer">See an example</a>';
-    if (t.demo) links += '<a class="text-link" href="' + esc(t.demo) + '" target="_blank" rel="noopener noreferrer">View a live demo</a>';
-    return '<article class="pkg' + (t.id === 'kit' ? ' pkg-feature' : '') + '">' +
-      '<p class="pkg-for">' + esc(t.for) + '</p>' +
-      '<h3>' + esc(t.name) + '</h3>' +
-      '<p class="pkg-price">' + esc(t.price) + '<span>' + esc(terms[t.id] || '') + '</span></p>' +
-      '<p class="pkg-desc">' + (t.deliverables || []).map(esc).join(' ') + '</p>' +
-      (links ? '<p class="pkg-links">' + links + '</p>' : '') +
-      '<button class="btn btn-line btn-block" type="button" data-add="' + esc(t.id) + '">Add to estimate</button>' +
-      '</article>';
+  var groups = [
+    { title: 'Brand identity', note: 'A logo, or the full set of marks your brand needs.', service: 'Logo or brand identity',
+      items: [pick('logo', { terms: 'Paid in full' }), pick('kit', { terms: 'Paid in full' })] },
+    { title: 'Everyday graphics', note: 'Promotions, posts and flyers, ready to publish.', service: 'Graphics (flyers, social)',
+      items: [pick('single'), pick('pack'), pick('flyer')],
+      link: { href: '../quick-designs/', text: 'Order on Quick Designs' } },
+    { title: 'Monthly support', note: 'Ongoing design each month, or an SI agent trained on your brand.', service: 'Monthly design retainer',
+      items: [
+        { name: 'Design retainer', price: 'Quoted', terms: 'to your monthly volume', desc: 'Ongoing graphics, edits and brand updates each month, designed and reviewed by me.' },
+        pick('flyer-agent'), pick('brand-agent'), pick('creative-agent')
+      ] },
+    { title: 'Edits and updates', note: 'Changes and repairs to files you already have.', service: 'Edits, updates or a file fix',
+      items: [
+        { name: 'Text-only file fix', price: '$75', desc: 'Wording, layout cleanup, sizing and export quality.' },
+        { name: 'Graphic file fix', price: '$125', desc: 'Logos, images, labels, shirt artwork, flyers and other visual elements.' },
+        { name: 'Extra revision round', price: 'From $50', desc: 'Beyond the rounds your package includes. I confirm the fee first.' }
+      ],
+      link: { href: '../si-design-file-fix.html', text: 'Visit SI Design File Fix' } }
+  ];
+
+  host.innerHTML = groups.map(function (g) {
+    var rows = g.items.filter(Boolean).map(function (i) {
+      return '<li class="svc">' +
+        '<div class="svc-main"><h4>' + esc(i.name) + '</h4><p>' + esc(i.desc) +
+          (i.example ? ' <a class="text-link" href="' + esc(i.example) + '" target="_blank" rel="noopener noreferrer">See an example</a>' : '') + '</p></div>' +
+        '<p class="svc-price">' + esc(i.price) + (i.terms ? '<span>' + esc(i.terms) + '</span>' : '') + '</p>' +
+        '</li>';
+    }).join('');
+    return '<div class="svc-group">' +
+      '<div class="svc-head"><h3>' + esc(g.title) + '</h3><p>' + esc(g.note) + '</p>' +
+        '<div class="svc-actions"><a class="btn btn-line btn-sm" href="#start" data-service="' + esc(g.service) + '">Ask about this</a>' +
+        (g.link ? '<a class="text-link" href="' + esc(g.link.href) + '">' + esc(g.link.text) + '</a>' : '') + '</div></div>' +
+      '<ul class="svc-list">' + rows + '</ul>' +
+      '</div>';
   }).join('');
 
-  host.addEventListener('click', function (e) {
-    var b = e.target.closest('[data-add]');
-    if (!b) return;
-    var input = document.getElementById('calc-' + b.getAttribute('data-add'));
-    if (!input) return;
-    var plus = input.parentNode.querySelector('button:last-child');
-    if (plus && !plus.disabled) plus.click();
-    var panel = document.getElementById('calculator');
-    if (panel) panel.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
-    var status = document.getElementById('calculator-status');
-    if (status) status.textContent = b.closest('.pkg').querySelector('h3').textContent + ' added to your estimate.';
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('[data-service]'); if (!a) return;
+    var sel = document.querySelector('#brand-intake-form select[name="serviceType"]');
+    if (sel) sel.value = a.getAttribute('data-service');
   });
 })();
