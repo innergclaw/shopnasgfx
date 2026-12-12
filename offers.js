@@ -6,7 +6,7 @@
 window.SHOPNASGFX_OFFERS = {
   pricesAreProposed: false,
   buyToday: [
-    // Graphics and agents: existing live prices, unchanged. Order on /quick-designs/.
+    // Graphics and agents: existing live prices, unchanged. (The Quick Designs page was removed 2026-12-12.)
     { id: "single", name: "Single graphic", price: "$15", for: "Single piece", deliverables: ["One promotional graphic for a product, special, or event."] },
     { id: "pack", name: "Graphics pack", price: "$35", for: "Ongoing posts", deliverables: ["A set of social graphics for a business that publishes often."] },
     { id: "flyer", name: "Flyer + social", price: "$45", for: "Print and social", deliverables: ["A flyer and a social graphic for a local business or event."] },
