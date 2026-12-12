@@ -1,6 +1,6 @@
 // v2 homepage: graphics-only service menu.
 // Prices for identity, graphics and agents come from ../offers.js (the single place they live).
-// File fix prices match ../si-design-file-fix.html; the extra revision round matches ../faq.html.
+// File fix prices are the ones from the former SI Design File Fix page (removed 2026-12-12); the extra revision round matches ../faq.html.
 // Websites (the Launch Package) are left out on purpose: they belong to Own Your Web.
 (function () {
   'use strict';
@@ -34,8 +34,7 @@
         { name: 'Text-only file fix', price: '$75', desc: 'Wording, layout cleanup, sizing and export quality.' },
         { name: 'Graphic file fix', price: '$125', desc: 'Logos, images, labels, shirt artwork, flyers and other visual elements.' },
         { name: 'Extra revision round', price: 'From $50', desc: 'Beyond the rounds your package includes. I confirm the fee first.' }
-      ],
-      link: { href: '../si-design-file-fix.html', text: 'Visit SI Design File Fix' } }
+      ] }
   ];
 
   host.innerHTML = groups.map(function (g) {

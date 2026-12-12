@@ -6,10 +6,9 @@ const home = await readFile(new URL("./index.html", import.meta.url), "utf8");
 const script = await readFile(new URL("./script.js", import.meta.url), "utf8");
 const faq = await readFile(new URL("./faq.html", import.meta.url), "utf8");
 const reviews = await readFile(new URL("./reviews.html", import.meta.url), "utf8");
-const fileFix = await readFile(new URL("./si-design-file-fix.html", import.meta.url), "utf8");
 
 test("SHOPNASGFX speaks in the lead designer's first-person voice", () => {
-  for (const page of [home, faq, reviews, fileFix]) {
+  for (const page of [home, faq, reviews]) {
     assert.doesNotMatch(page, /\b(?:we|we'll|our|us)\b/i);
     assert.doesNotMatch(page, /ShopNasGraphics/);
   }
@@ -17,7 +16,6 @@ test("SHOPNASGFX speaks in the lead designer's first-person voice", () => {
   assert.match(home, /I'm Nasirr, the lead designer behind SHOPNASGFX\./);
   assert.match(faq, /Practical terms for working with me on a SHOPNASGFX project/);
   assert.match(reviews, /working with me and my SHOPNASGFX team/);
-  assert.match(fileFix, /send it to me\. I clean it up/);
 });
 
 const offers = await readFile(new URL("./offers.js", import.meta.url), "utf8");
@@ -73,7 +71,7 @@ test("Intake requires the exact deposit agreement and texts 267 473 0397", () =>
 });
 
 test("Site copy avoids AI wording, em dashes, and emoji glyphs", async () => {
-  const files = ["index.html", "si-design-file-fix.html", "faq.html", "reviews.html", "prompts.html", "dashboard/index.html", "offers.js", "brand-home.js", "brand-intake.mjs", "brand-home.css"];
+  const files = ["index.html", "faq.html", "reviews.html", "prompts.html", "dashboard/index.html", "offers.js", "brand-home.js", "brand-intake.mjs", "brand-home.css"];
   for (const f of files) {
     const t = await readFile(new URL("./" + f, import.meta.url), "utf8");
     assert.doesNotMatch(t, /\bAI\b/, f);
@@ -146,9 +144,18 @@ test("Quick Designs page is gone and nothing links to it", async () => {
   const { readdir } = await import("node:fs/promises");
   const { existsSync } = await import("node:fs");
   assert.ok(!existsSync(new URL("./quick-designs/index.html", import.meta.url)));
-  const pages = ["index.html", "faq.html", "reviews.html", "prompts.html", "si-design-file-fix.html", "brand-home.js", "v2/index.html", "v2/home.js"];
+  const pages = ["index.html", "faq.html", "reviews.html", "prompts.html", "brand-home.js", "v2/index.html", "v2/home.js"];
   for (const f of pages) {
     const t = await readFile(new URL("./" + f, import.meta.url), "utf8");
     assert.doesNotMatch(t, /quick-designs/i, f);
+  }
+});
+
+test("SI Design File Fix page is gone and nothing links to it", async () => {
+  const { existsSync } = await import("node:fs");
+  for (const f of ["si-design-file-fix.html", "ai-design-file-fix.html"]) assert.ok(!existsSync(new URL("./" + f, import.meta.url)), f);
+  for (const f of ["index.html", "faq.html", "reviews.html", "prompts.html", "v2/index.html", "v2/home.js"]) {
+    const t = await readFile(new URL("./" + f, import.meta.url), "utf8");
+    assert.doesNotMatch(t, /design-file-fix\.html/, f);
   }
 });
