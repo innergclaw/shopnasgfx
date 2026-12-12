@@ -280,7 +280,7 @@ def build_logo_starter() -> None:
         OUT / "logo-starter.pdf",
         "Logo Starter example ~ SHOPNASGFX",
         "Logo Starter",
-        "$125, paid in full",
+        "$250, paid in full",
         pages=2,
     )
     c = doc.start_page()
@@ -350,7 +350,7 @@ def build_brand_kit() -> None:
         OUT / "brand-starter-kit.pdf",
         "Brand Starter Kit example ~ SHOPNASGFX",
         "Brand Starter Kit",
-        "$300, paid in full",
+        "$500, paid in full",
         pages=3,
     )
     c = doc.start_page()
