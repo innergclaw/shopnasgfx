@@ -4,7 +4,8 @@
   var host = document.getElementById('calculator-items');
   if (!offers || !host) return;
   var items = offers.buyToday.filter(function (item) { return ['logo', 'kit', 'launch'].indexOf(item.id) !== -1; }).map(function (item) {
-    return { id: item.id, name: item.name, price: Number(item.price.replace(/[^\d.]/g, '')), monthly: item.price.indexOf('/mo') !== -1, count: item.id === 'logo' ? 1 : 0 };
+    var current = window.SHOPNASGFX_PRICE ? window.SHOPNASGFX_PRICE(item) : item.price;
+    return { id: item.id, name: item.name, price: Number(current.replace(/[^\d.]/g, '')), monthly: item.price.indexOf('/mo') !== -1, count: item.id === 'logo' ? 1 : 0 };
   });
   var money = function (n) { return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: n % 1 ? 2 : 0 }).format(n); };
   var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
@@ -24,7 +25,9 @@
         }
         example += '</p>';
       }
-      return '<details class="soft-details"><summary>' + esc(item.name) + ' · ' + esc(item.price) + '</summary><p>' + esc((item.deliverables || []).join(' ')) + '</p>' + example + '</details>';
+      var current = window.SHOPNASGFX_PRICE ? window.SHOPNASGFX_PRICE(item) : item.price;
+      var priceText = current !== item.price ? current + ' (regularly ' + item.price + ', ' + window.SHOPNASGFX_SALE.note + ')' : item.price;
+      return '<details class="soft-details"><summary>' + esc(item.name) + ' · ' + esc(priceText) + '</summary><p>' + esc((item.deliverables || []).join(' ')) + '</p>' + example + '</details>';
     }).join('');
   }
   items.forEach(function (item) {
