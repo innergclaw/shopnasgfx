@@ -1,7 +1,7 @@
 // v2 copy of ../brand-intake.mjs: graphics-only services, no Launch Package.
 export const PHONE = "+12674730397";
 export const PHONE_DISPLAY = "267 473 0397";
-export const SERVICES = ["Logo or brand identity", "Graphics (flyers, social)", "Monthly design retainer", "Edits, updates or a file fix", "Not sure yet"];
+export const SERVICES = ["Logo or brand identity", "Monthly design retainer", "Edits, updates or a file fix", "Not sure yet"];
 export const BUDGETS = ["Under $500", "$500 to $1,500", "$1,500 to $3,500", "$3,500+"];
 export const DELIVERY = ["ASAP", "A few weeks", "1 to 2 months", "Not sure"];
 export const AGREEMENT = "I understand that Logo Starter and Brand Starter Kit are paid in full before any work begins, and that the scope and price of any other work are confirmed with me before it starts.";
