@@ -28,7 +28,8 @@ test("Home leads with brand systems", () => {
   assert.match(home, /500\+/);
   assert.match(home, /2015/);
   assert.match(home, /id="how"/);
-  for (const n of ["Honey &amp; Friends Events", "Brinx Fitness", "Omni Global Solutions LLC"]) assert.ok(home.includes(n));
+  for (const n of ["Honey &amp; Friends Events", "Omni Global Solutions LLC"]) assert.ok(home.includes(n));
+  assert.doesNotMatch(home, /brinx/i);
 });
 
 const archivedWorkshops = await readFile(new URL("./archived/workshops.js", import.meta.url), "utf8");
