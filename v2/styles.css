@@ -167,6 +167,11 @@ section{padding:var(--section) 0;border-top:1px solid var(--line)}
   .mobile-cta{display:flex;position:fixed;left:1rem;right:1rem;bottom:1rem;z-index:40;justify-content:center;align-items:center;min-height:3.1rem;border-radius:999px;background:var(--ink);color:var(--sheet);font-weight:600;text-decoration:none;box-shadow:0 10px 30px rgba(22,20,18,.25)}
   .nav .btn{display:none}
 }
-/* shared "Back to the hub" link, softened to match this page */
-.hub-nav-link,.hub-nav-top{border:1px solid var(--line)!important;border-radius:999px!important;box-shadow:0 6px 18px rgba(22,20,18,.12)!important;letter-spacing:.02em!important;text-transform:none!important;font-weight:600!important;font-size:13px!important}
+/* shared "Back to the hub" link and scroll-to-top arrow, blended into this page */
+html body .hub-nav-link,html body .hub-nav-top{background:color-mix(in srgb,var(--paper) 82%,transparent);color:var(--muted);border:1px solid var(--line);border-radius:999px;box-shadow:none;font:500 13px/1 var(--body);letter-spacing:0;text-transform:none;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);opacity:.85}
+html body .hub-nav-link{min-height:34px;padding:0 14px 0 11px;gap:6px}
+html body .hub-nav-link svg,html body .hub-nav-top svg{stroke:var(--muted);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;width:14px;height:14px}
+html body .hub-nav-top{width:38px;height:38px}
+html body .hub-nav-link:hover,html body .hub-nav-top:hover{opacity:1;color:var(--ink);border-color:var(--ink);background:var(--paper);box-shadow:none;transform:none}
+html body .hub-nav-link:hover svg,html body .hub-nav-top:hover svg{stroke:var(--ink)}
 @media print{.site-head,.mobile-cta{position:static}}
