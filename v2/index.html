@@ -9,7 +9,7 @@
 <meta name="robots" content="noindex">
 <link rel="canonical" href="https://shopnasgfx.com/">
 <link rel="preload" href="fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=4">
+<link rel="stylesheet" href="styles.css?v=6">
 </head>
 <body>
 <a class="skip" href="#start">Skip to project intake</a>
@@ -24,7 +24,16 @@
       <a href="../account/">Members</a>
       <a class="btn btn-ink btn-sm" href="#start">Start a project</a>
     </nav>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-nav"><span class="menu-lines" aria-hidden="true"></span><span class="menu-label">Menu</span></button>
   </div>
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Homepage sections" hidden>
+    <a href="#services">Services</a>
+    <a href="#process">Process</a>
+    <a href="#work">Work</a>
+    <a href="../account/">Members</a>
+    <a href="../faq.html">FAQ</a>
+    <a class="btn btn-ink btn-block" href="#start">Start a project</a>
+  </nav>
 </header>
 
 <main>
@@ -131,7 +140,7 @@
         <button class="btn btn-ink" type="submit">Prepare my text</button>
         <button class="btn btn-line" type="button" id="brand-intake-copy">Copy details</button>
       </div>
-      <p class="form-note" id="brand-intake-status" aria-live="polite"></p>
+      <div class="form-note" id="brand-intake-status" role="status" aria-live="polite"></div>
       <div id="brand-intake-manual" hidden><label><span>Message to copy</span><textarea id="brand-intake-message" rows="8" readonly></textarea></label></div>
     </form>
   </div>
@@ -155,8 +164,8 @@
 <a class="mobile-cta" href="#start">Start a project</a>
 
 <script src="../offers.js?v=10"></script>
-<script src="home.js?v=7"></script>
-<script type="module" src="intake.mjs?v=2"></script>
+<script src="home.js?v=9"></script>
+<script type="module" src="intake.mjs?v=3"></script>
 <script src="../hub-nav.js" defer data-m-bottom="78" data-bg="#F3EEE5" data-ink="#161412" data-accent="#9A7128" data-accent-ink="#FBF8F2" data-icon="#161412" data-font="InterV,system-ui,-apple-system,Segoe UI,sans-serif"></script>
 </body>
 </html>

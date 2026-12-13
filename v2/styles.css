@@ -130,13 +130,33 @@ section{padding:var(--section) 0;border-top:1px solid var(--line)}
 .intake input:not([type=checkbox]),.intake select,.intake textarea{width:100%;font:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:.75rem .85rem;transition:border-color .2s}
 .intake textarea{resize:vertical;min-height:7rem}
 .intake input:focus,.intake select:focus,.intake textarea:focus{border-color:var(--ink);outline:none}
-.intake [aria-invalid=true]{border-color:#9b2c2c}
 .check{grid-template-columns:auto 1fr;align-items:start;gap:.7rem!important}
 .check input{width:1.15rem;height:1.15rem;margin-top:.2rem;accent-color:var(--ink)}
 .check span{font-weight:400!important;font-size:.85rem!important;color:var(--muted);line-height:1.5}
 .form-actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:.4rem}
 .form-note{font-size:.9rem;color:var(--muted)}
 .form-note.error{color:#9b2c2c}
+.form-note.err,.form-note.ok{padding:.85rem 1rem;border-radius:4px;border:1px solid var(--line);border-left-width:3px;background:var(--paper);line-height:1.5}
+.form-note.err{border-left-color:#9b2c2c;color:#7d2424}
+.form-note.ok{border-left-color:var(--gold);color:var(--ink)}
+.form-note.ok strong{font-weight:600}
+.field-error{margin:0;font-size:.82rem;font-weight:500;color:#9b2c2c}
+.intake [aria-invalid=true]{border-color:#9b2c2c;background:#fbf3f1}
+.check:has([aria-invalid=true]) span{color:#7d2424}
+
+/* mobile menu */
+.menu-btn{display:none;align-items:center;gap:.55rem;background:none;border:1px solid var(--line);border-radius:999px;padding:.5rem .9rem;font:500 .9rem/1 var(--body);color:var(--ink);cursor:pointer}
+.menu-btn:hover{border-color:var(--ink)}
+.menu-lines{position:relative;width:16px;height:1.5px;background:currentColor;transition:background-color .2s}
+.menu-lines::before,.menu-lines::after{content:"";position:absolute;left:0;width:16px;height:1.5px;background:currentColor;transition:transform .25s var(--ease)}
+.menu-lines::before{top:-5px}.menu-lines::after{top:5px}
+.menu-btn[aria-expanded=true] .menu-lines{background:transparent}
+.menu-btn[aria-expanded=true] .menu-lines::before{transform:translateY(5px) rotate(45deg)}
+.menu-btn[aria-expanded=true] .menu-lines::after{transform:translateY(-5px) rotate(-45deg)}
+.mobile-nav{border-top:1px solid var(--line);padding:.5rem clamp(1.25rem,4vw,2.5rem) 1.25rem;display:grid}
+.mobile-nav[hidden]{display:none}
+.mobile-nav a:not(.btn){font:400 1.7rem/1.2 var(--display);text-decoration:none;padding:.7rem 0;border-bottom:1px solid var(--line)}
+.mobile-nav .btn{margin-top:1.1rem}
 
 /* footer */
 .site-foot{padding:clamp(2.5rem,5vw,3.5rem) 0 clamp(6rem,10vw,4rem);border-top:1px solid var(--line)}
@@ -147,6 +167,7 @@ section{padding:var(--section) 0;border-top:1px solid var(--line)}
 .fine{width:100%;font-size:.82rem;color:var(--muted)}
 
 .mobile-cta{display:none}
+.mobile-cta.is-away{opacity:0;transform:translateY(12px);pointer-events:none}
 
 /* responsive */
 @media (max-width:960px){
@@ -154,6 +175,7 @@ section{padding:var(--section) 0;border-top:1px solid var(--line)}
 }
 @media (max-width:860px){
   .nav a:not(.btn){display:none}
+  .menu-btn{display:inline-flex}
   .hero-grid,.sec-head,.start-grid,.svc-group{grid-template-columns:1fr}
   .hero-grid{align-items:start}
   .project{grid-template-columns:1fr}
@@ -164,7 +186,7 @@ section{padding:var(--section) 0;border-top:1px solid var(--line)}
   .field-row{grid-template-columns:1fr}
   .steps{grid-template-columns:1fr}
   .stats dt{font-size:2.2rem}
-  .mobile-cta{display:flex;position:fixed;left:1rem;right:1rem;bottom:1rem;z-index:40;justify-content:center;align-items:center;min-height:3.1rem;border-radius:999px;background:var(--ink);color:var(--sheet);font-weight:600;text-decoration:none;box-shadow:0 10px 30px rgba(22,20,18,.25)}
+  .mobile-cta{display:flex;position:fixed;left:1rem;right:1rem;bottom:1rem;z-index:40;justify-content:center;align-items:center;min-height:3.1rem;border-radius:999px;background:var(--ink);color:var(--sheet);font-weight:600;text-decoration:none;box-shadow:0 10px 30px rgba(22,20,18,.25);transition:opacity .25s,transform .25s}
   .nav .btn{display:none}
 }
 /* shared "Back to the hub" link and scroll-to-top arrow, blended into this page */

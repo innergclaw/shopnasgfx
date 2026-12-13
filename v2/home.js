@@ -6,6 +6,26 @@
   'use strict';
   var year = document.getElementById('year');
   if (year) year.textContent = new Date().getFullYear();
+
+  // Mobile menu
+  var menuBtn = document.querySelector('.menu-btn'), menu = document.getElementById('mobile-nav');
+  if (menuBtn && menu) {
+    var setMenu = function (open) {
+      menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      menuBtn.querySelector('.menu-label').textContent = open ? 'Close' : 'Menu';
+      menu.hidden = !open;
+    };
+    menuBtn.addEventListener('click', function () { setMenu(menu.hidden); });
+    menu.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !menu.hidden) { setMenu(false); menuBtn.focus(); } });
+    matchMedia('(min-width: 861px)').addEventListener('change', function (m) { if (m.matches) setMenu(false); });
+  }
+
+  // Hide the floating "Start a project" button while the form itself is on screen
+  var cta = document.querySelector('.mobile-cta'), start = document.getElementById('start');
+  if (cta && start && 'IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) { cta.classList.toggle('is-away', es[0].isIntersecting); }, { rootMargin: '0px 0px -20% 0px' }).observe(start);
+  }
   var host = document.getElementById('service-groups');
   var o = window.SHOPNASGFX_OFFERS;
   if (!host || !o) return;
