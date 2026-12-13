@@ -21,6 +21,35 @@
     matchMedia('(min-width: 861px)').addEventListener('change', function (m) { if (m.matches) setMenu(false); });
   }
 
+  // Scroll progress
+  var bar = document.querySelector('.progress');
+  if (bar) {
+    var ticking = false;
+    var read = function () {
+      ticking = false;
+      var max = document.documentElement.scrollHeight - innerHeight;
+      bar.style.setProperty('--read', max > 0 ? Math.min(1, scrollY / max).toFixed(4) : 0);
+    };
+    addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(read); } }, { passive: true });
+    addEventListener('resize', read); read();
+  }
+
+  // Intro runs once per visit; then gentle reveals as sections come into view
+  var rootEl = document.documentElement;
+  if (rootEl.classList.contains('intro')) {
+    try { sessionStorage.setItem('sng-intro', '1'); } catch (e) {}
+    setTimeout(function () { rootEl.classList.remove('intro'); }, 1700);
+  }
+  if (rootEl.classList.contains('anim') && 'IntersectionObserver' in window) {
+    var ro = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); ro.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    // wait one tick so the service menu (rendered below) is in the page too
+    setTimeout(function () {
+      document.querySelectorAll('.sec-head, .svc-group, .steps li, .project, .start-intro, .intake, .terms').forEach(function (t) { t.classList.add('reveal'); ro.observe(t); });
+    }, 0);
+  }
+
   // Hide the floating "Start a project" button while the form itself is on screen
   var cta = document.querySelector('.mobile-cta'), start = document.getElementById('start');
   if (cta && start && 'IntersectionObserver' in window) {

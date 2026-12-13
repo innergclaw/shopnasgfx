@@ -169,6 +169,31 @@ section{padding:var(--section) 0;border-top:1px solid var(--line)}
 .mobile-cta{display:none}
 .mobile-cta.is-away{opacity:0;transform:translateY(12px);pointer-events:none}
 
+/* scroll progress: thin gold line along the header */
+.site-head{position:sticky}
+.progress{position:absolute;left:0;right:0;bottom:-1px;height:2px;pointer-events:none}
+.progress span{display:block;height:100%;background:var(--gold);transform-origin:0 50%;transform:scaleX(var(--read,0))}
+
+/* loading: one quiet intro, then the hero settles in */
+.intro-veil{display:none}
+.intro .intro-veil{display:grid;place-items:center;position:fixed;inset:0;z-index:3000;background:var(--paper);animation:veil-out .6s var(--ease) .85s forwards}
+.intro .intro-veil span{font:700 clamp(1.1rem,3vw,1.6rem)/1 var(--body);letter-spacing:.5em;color:var(--ink);opacity:0;animation:mark-in .8s var(--ease) .05s forwards}
+@keyframes mark-in{from{opacity:0;letter-spacing:.9em}to{opacity:1;letter-spacing:.18em}}
+@keyframes veil-out{to{transform:translateY(-100%);visibility:hidden}}
+.anim .hero h1,.anim .hero-side>*{opacity:0;transform:translateY(16px);animation:rise .9s var(--ease) forwards}
+.anim .hero h1{animation-delay:.1s}
+.anim .hero-side>*:nth-child(1){animation-delay:.25s}
+.anim .hero-side>*:nth-child(2){animation-delay:.35s}
+.anim .hero-side>*:nth-child(3){animation-delay:.45s}
+.intro .hero h1{animation-delay:1.05s}
+.intro .hero-side>*:nth-child(1){animation-delay:1.2s}
+.intro .hero-side>*:nth-child(2){animation-delay:1.3s}
+.intro .hero-side>*:nth-child(3){animation-delay:1.4s}
+@keyframes rise{to{opacity:1;transform:none}}
+.anim .reveal{opacity:0;transform:translateY(18px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.anim .reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.intro-veil{display:none!important}.anim .reveal,.anim .hero h1,.anim .hero-side>*{opacity:1!important;transform:none!important;animation:none!important}}
+
 /* responsive */
 @media (max-width:960px){
   .steps{grid-template-columns:1fr 1fr}
