@@ -47,7 +47,7 @@
     }, { rootMargin: '0px 0px -8% 0px' });
     // wait one tick so the service menu (rendered below) is in the page too
     setTimeout(function () {
-      document.querySelectorAll('.sec-head, .svc-group, .steps li, .project, .start-intro, .intake, .terms').forEach(function (t) { t.classList.add('reveal'); ro.observe(t); });
+      document.querySelectorAll('.sec-head, .svc-group, .steps li, .points li, .feats li, .project, .start-intro, .intake, .terms').forEach(function (t) { t.classList.add('reveal'); ro.observe(t); });
     }, 0);
   }
 

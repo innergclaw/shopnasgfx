@@ -79,7 +79,6 @@ section{padding:var(--section) 0;border-top:1px solid var(--line)}
 .hero{border-top:0}
 
 /* services */
-.services{background:var(--band)}
 .svc-group{display:grid;grid-template-columns:1fr 2fr;gap:clamp(1.5rem,5vw,5rem);padding:clamp(2rem,4vw,2.75rem) 0;border-top:1px solid var(--line)}
 .svc-group:first-child{border-top:1px solid var(--ink)}
 .svc-head h3{font:400 clamp(1.9rem,3vw,2.4rem)/1.05 var(--display)}
@@ -96,6 +95,19 @@ section{padding:var(--section) 0;border-top:1px solid var(--line)}
 .svc-price s{font-size:.6em;color:var(--muted);margin-right:.35rem;text-decoration-thickness:1px}
 .svc-price span{display:block;font:500 .78rem/1.3 var(--body);color:var(--muted);margin-top:.3rem}
 .terms{margin-top:clamp(2rem,4vw,3rem);padding-top:1.4rem;border-top:1px solid var(--line);font-size:.9rem;color:var(--muted);max-width:72ch}
+
+/* problem, solution, features */
+.points,.feats{list-style:none;margin:0;padding:0;display:grid;gap:clamp(1.25rem,3vw,2.5rem)}
+.points{grid-template-columns:repeat(3,minmax(0,1fr))}
+.points li{padding-top:1.4rem;border-top:1px solid var(--ink)}
+.points h3,.feats h3{font:400 1.7rem/1.1 var(--display);margin:0 0 .6rem}
+.points p,.feats p{color:var(--muted);font-size:.95rem}
+.solution{background:var(--ink);color:var(--sheet);border-top:0}
+.solution .sec-head{margin-bottom:0}
+.solution h2 em{color:var(--gold-lite)}
+.solution .sec-head p{color:#cfc6b8}
+.feats{grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.feats li{background:var(--sheet);border:1px solid var(--line);border-radius:6px;padding:clamp(1.25rem,2.5vw,1.75rem)}
 
 /* process */
 .steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(1.25rem,3vw,2.5rem)}
@@ -198,6 +210,7 @@ section{padding:var(--section) 0;border-top:1px solid var(--line)}
 /* responsive */
 @media (max-width:960px){
   .steps{grid-template-columns:1fr 1fr}
+  .points,.feats{grid-template-columns:1fr 1fr}
 }
 @media (max-width:860px){
   .nav a:not(.btn){display:none}
@@ -210,7 +223,7 @@ section{padding:var(--section) 0;border-top:1px solid var(--line)}
 }
 @media (max-width:560px){
   .field-row{grid-template-columns:1fr}
-  .steps{grid-template-columns:1fr}
+  .steps,.points,.feats{grid-template-columns:1fr}
   .stats dt{font-size:2.2rem}
   .mobile-cta{display:flex;position:fixed;left:1rem;right:1rem;bottom:1rem;z-index:40;justify-content:center;align-items:center;min-height:3.1rem;border-radius:999px;background:var(--ink);color:var(--sheet);font-weight:600;text-decoration:none;box-shadow:0 10px 30px rgba(22,20,18,.25);transition:opacity .25s,transform .25s}
   .nav .btn{display:none}
