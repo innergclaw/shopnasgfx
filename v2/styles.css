@@ -113,6 +113,8 @@ section{padding:var(--section) 0;border-top:1px solid var(--line)}
 .kicker{font-size:.9rem;font-weight:600;color:var(--gold);margin-bottom:.9rem}
 .door-cta{margin-top:1.5rem}
 
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+
 /* process */
 .steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(1.25rem,3vw,2.5rem)}
 .steps li{padding-top:1.4rem;border-top:1px solid var(--ink)}

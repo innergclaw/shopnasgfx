@@ -6,6 +6,9 @@ export const BUDGETS = ["Under $500", "$500 to $1,500", "$1,500 to $3,500", "$3,
 export const DELIVERY = ["ASAP", "A few weeks", "1 to 2 months", "Not sure"];
 export const AGREEMENT = "I understand that Logo Starter and Brand Starter Kit are paid in full before any work begins, and that the scope and price of any other work are confirmed with me before it starts.";
 export const DEPOSIT_ERROR = "Confirm the deposit agreement before sending your details.";
+// Leads are saved to the same Supabase intake the ownyourweb.xyz studio form uses, marked source_page "SHOPNASGFX".
+export const LEAD_ENDPOINT = "https://zkyhhoxcrjkhywblzehr.supabase.co/functions/v1/ownyourweb-intake";
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export function validateDetails(d) {
   const e = {};
@@ -14,6 +17,9 @@ export function validateDetails(d) {
     if (!v) e[k] = `Enter the ${label}.`;
     else if (String(d[k]).length > max) e[k] = `Keep ${label} to ${max} characters or fewer.`;
   }
+  const email = String(d.email || "").trim();
+  if (!email) e.email = "Enter your email.";
+  else if (email.length > 120 || !EMAIL_RE.test(email)) e.email = "Enter a valid email.";
   if (!SERVICES.includes(d.serviceType)) e.serviceType = "Select the service you need.";
   if (!BUDGETS.includes(d.budget)) e.budget = "Select one of the listed budgets.";
   if (!DELIVERY.includes(d.delivery)) e.delivery = "Select a timeframe.";
@@ -25,7 +31,31 @@ export function buildMessage(d) {
   if (Object.keys(validateDetails(d)).length) throw new Error("Complete the project details before preparing a text.");
   const name = `${d.firstName.trim()} ${d.lastName.trim()}`.replace(/[\r\n]+/g, " ");
   const src = d.source ? `\nFound via: ${String(d.source).slice(0, 120)}` : "";
-  return `Hello Nasirr, I would like to discuss a design project.\n\nName: ${name}\nService: ${d.serviceType}\nProject details: ${d.details.trim()}\nBudget: ${d.budget}\nTimeframe: ${d.delivery}\nDeposit agreement: Agreed. ${AGREEMENT}\n\nSent from shopnasgfx.com${src}`;
+  return `Hello Nasirr, I would like to discuss a design project.\n\nName: ${name}\nEmail: ${d.email.trim()}\nService: ${d.serviceType}\nProject details: ${d.details.trim()}\nBudget: ${d.budget}\nTimeframe: ${d.delivery}\nDeposit agreement: Agreed. ${AGREEMENT}\n\nSent from shopnasgfx.com${src}`;
+}
+
+export function buildLead(d) {
+  return {
+    source_page: "SHOPNASGFX",
+    customer_first_name: d.firstName.trim(),
+    customer_last_name: d.lastName.trim(),
+    customer_email: d.email.trim().toLowerCase(),
+    business_name: "SHOPNASGFX Lead",
+    industry: "Graphic design",
+    package: d.serviceType,
+    budget_range: d.budget,
+    timeline: d.delivery,
+    request: d.details.trim(),
+    assets: ["Submitted from the shopnasgfx.com project form", d.source ? `Found via: ${String(d.source).slice(0, 120)}` : ""].filter(Boolean).join("\n"),
+    _gotcha: d._gotcha || ""
+  };
+}
+
+// Saves the lead without holding up the text: keepalive lets the request finish while the messaging app opens.
+export function saveLead(d) {
+  try {
+    return fetch(LEAD_ENDPOINT, { method: "POST", keepalive: true, headers: { "Content-Type": "application/json" }, body: JSON.stringify(buildLead(d)) }).catch(() => null);
+  } catch { return Promise.resolve(null); }
 }
 
 export const buildSmsHref = m => `sms:${PHONE}?&body=${encodeURIComponent(m)}`;
@@ -46,9 +76,10 @@ export function initIntake(form) {
   const manual = form.querySelector("#brand-intake-manual");
   const preview = form.querySelector("#brand-intake-message");
   const depositError = form.querySelector("#brand-deposit-error");
-  const fields = ["firstName", "lastName", "serviceType", "details", "budget", "delivery", "depositAgreement"];
+  const fields = ["firstName", "lastName", "email", "serviceType", "details", "budget", "delivery", "depositAgreement"];
   let store = null; try { store = window.sessionStorage; } catch {}
   const source = readSource(window.location.search, store);
+  let lastSaved = "";
 
   const say = (kind, html) => { status.className = "form-note" + (kind ? " " + kind : ""); status.innerHTML = html; };
   const errorFor = name => {
@@ -79,6 +110,8 @@ export function initIntake(form) {
       return null;
     }
     if (source) d.source = source;
+    const key = JSON.stringify(d);
+    if (key !== lastSaved) { lastSaved = key; saveLead(d); }
     return buildMessage(d);
   };
   form.addEventListener("input", e => {
