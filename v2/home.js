@@ -1,6 +1,6 @@
 // v2 homepage: graphics-only service menu.
 // Prices for identity, graphics and agents come from ../offers.js (the single place they live).
-// Text-only file fix price is from the former SI Design File Fix page (removed 2026-12-12); the graphic file fix is half the regular logo price; the extra revision round matches ../faq.html.
+// 2026-12-29: the Edits and updates group (file fixes, extra revision round) was removed at Mr G's ask.
 // Websites (the Launch Package) are left out on purpose: they belong to Own Your Web.
 // 2026-12-29: the Brand identity group shows a logo reveal example (concept work for First Impression Transport), approved by Mr G.
 (function () {
@@ -47,7 +47,7 @@
     }, { rootMargin: '0px 0px -8% 0px' });
     // wait one tick so the service menu (rendered below) is in the page too
     setTimeout(function () {
-      document.querySelectorAll('.sec-head, .svc-group, .steps li, .project, .start-intro, .intake, .terms').forEach(function (t) { t.classList.add('reveal'); ro.observe(t); });
+      document.querySelectorAll('.sec-head, .svc-group, .steps li, .points li, .feats li, .project, .start-intro, .intake, .terms').forEach(function (t) { t.classList.add('reveal'); ro.observe(t); });
     }, 0);
   }
 
@@ -73,9 +73,6 @@
 
   var saleOn = window.SHOPNASGFX_SALE_ON && window.SHOPNASGFX_SALE_ON();
   var paidTerms = saleOn ? 'Paid in full. ' + window.SHOPNASGFX_SALE.note + '.' : 'Paid in full';
-  // The graphic file fix is half the regular logo price.
-  var logoRegular = byId.logo ? Number(byId.logo.price.replace(/[^\d.]/g, '')) : 250;
-  var fileFix = '$' + Math.round(logoRegular / 2);
 
   var groups = [
     { title: 'Brand identity', note: 'A logo, or the full set of marks your brand needs.', service: 'Logo or brand identity',
@@ -84,12 +81,6 @@
     { title: 'Monthly support', note: 'Ongoing design support from me, every month.', service: 'Monthly design retainer',
       items: [
         { name: 'Design retainer', price: 'Quoted', terms: 'to your monthly volume', desc: 'Ongoing graphics, edits and brand updates each month, designed and reviewed by me.' }
-      ] },
-    { title: 'Edits and updates', note: 'Changes and repairs to files you already have.', service: 'Edits, updates or a file fix',
-      items: [
-        { name: 'Text-only file fix', price: '$75', desc: 'Wording, layout cleanup, sizing and export quality.' },
-        { name: 'Graphic file fix', price: fileFix, desc: 'Logos, images, labels, shirt artwork, flyers and other visual elements.' },
-        { name: 'Extra revision round', price: 'From $50', desc: 'Beyond the rounds your package includes. I confirm the fee first.' }
       ] }
   ];
 
