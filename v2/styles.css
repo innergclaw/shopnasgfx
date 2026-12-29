@@ -85,6 +85,7 @@ section{padding:var(--section) 0;border-top:1px solid var(--line)}
 .svc-head h3{font:400 clamp(1.9rem,3vw,2.4rem)/1.05 var(--display)}
 .svc-head p{color:var(--muted);margin-top:.6rem;max-width:30ch}
 .svc-actions{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1.2rem;margin-top:1.4rem;font-size:.9rem}
+.svc-media{margin:1.6rem 0 0;max-width:420px}.svc-media video{display:block;width:100%;aspect-ratio:16/9;background:var(--ink);border-radius:6px}.svc-media figcaption{color:var(--muted);font-size:.82rem;margin-top:.5rem}
 .svc-list{list-style:none;margin:0;padding:0}
 .svc{display:grid;grid-template-columns:1fr auto;gap:.4rem 2rem;align-items:baseline;padding:1.05rem 0;border-bottom:1px solid var(--line)}
 .svc:first-child{padding-top:0}

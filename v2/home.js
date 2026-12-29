@@ -2,6 +2,7 @@
 // Prices for identity, graphics and agents come from ../offers.js (the single place they live).
 // Text-only file fix price is from the former SI Design File Fix page (removed 2026-12-12); the graphic file fix is half the regular logo price; the extra revision round matches ../faq.html.
 // Websites (the Launch Package) are left out on purpose: they belong to Own Your Web.
+// 2026-12-29: the Brand identity group shows a logo reveal example (concept work for First Impression Transport), approved by Mr G.
 (function () {
   'use strict';
   var year = document.getElementById('year');
@@ -78,6 +79,7 @@
 
   var groups = [
     { title: 'Brand identity', note: 'A logo, or the full set of marks your brand needs.', service: 'Logo or brand identity',
+      media: { src: '/assets/video/first-impression-logo-reveal.mp4', poster: '/assets/video/first-impression-logo-reveal-poster.jpg', caption: 'Logo reveal example ~ concept work for First Impression Transport' },
       items: [pick('logo', { terms: paidTerms }), pick('kit', { terms: paidTerms })] },
     { title: 'Monthly support', note: 'Ongoing design support from me, every month.', service: 'Monthly design retainer',
       items: [
@@ -102,7 +104,8 @@
     return '<div class="svc-group">' +
       '<div class="svc-head"><h3>' + esc(g.title) + '</h3><p>' + esc(g.note) + '</p>' +
         '<div class="svc-actions"><a class="btn btn-line btn-sm" href="#start" data-service="' + esc(g.service) + '">Ask about this</a>' +
-        (g.link ? '<a class="text-link" href="' + esc(g.link.href) + '">' + esc(g.link.text) + '</a>' : '') + '</div></div>' +
+        (g.link ? '<a class="text-link" href="' + esc(g.link.href) + '">' + esc(g.link.text) + '</a>' : '') + '</div>' +
+        (g.media ? '<figure class="svc-media"><video controls playsinline preload="none" poster="' + esc(g.media.poster) + '"><source src="' + esc(g.media.src) + '" type="video/mp4"></video><figcaption>' + esc(g.media.caption) + '</figcaption></figure>' : '') + '</div>' +
       '<ul class="svc-list">' + rows + '</ul>' +
       '</div>';
   }).join('');
