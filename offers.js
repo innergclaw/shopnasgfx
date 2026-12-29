@@ -18,7 +18,7 @@ window.SHOPNASGFX_OFFERS = {
     { id: "flyer", name: "Flyer + social", price: "$45", for: "Print and social", deliverables: ["A flyer and a social graphic for a local business or event."] },
     { id: "logo", name: "Logo Starter", price: "$250", salePrice: "$150", for: "Primary identity", deliverables: ["A primary logo and the production-ready files needed to begin use, plus a logo reveal video."], example: "/examples/logo-starter.pdf" },
     { id: "kit", name: "Brand Starter Kit", price: "$400", salePrice: "$300", for: "Identity system", deliverables: ["Main, secondary, and icon/mark, delivered as production-ready files, plus a logo reveal video."], example: "/examples/brand-starter-kit.pdf" },
-    { id: "launch", name: "Launch Package", price: "$750", for: "Identity system", deliverables: ["Everything in the Brand Starter Kit."], example: "/examples/launch-package.pdf", demo: "https://ownyourweb.xyz/demos/omni-global-solutions.html" },
+    { id: "launch", name: "Launch Package", price: "$750", for: "Identity system", deliverables: ["Everything in the Brand Starter Kit."], example: "/examples/launch-package.pdf" },
     { id: "flyer-agent", name: "Flyer Agent", price: "$9/mo", for: "Monthly system", deliverables: ["For barbers, beauty work, promoters, vendors, and neighborhood businesses. Pay per design is also available."] },
     { id: "brand-agent", name: "Brand Agent", price: "$15/mo", for: "Monthly system", deliverables: ["Color, type, logo use, and reusable social templates for one identity."] },
     { id: "creative-agent", name: "Creative Business Agent", price: "$29/mo", for: "Monthly system", deliverables: ["Flyers, social graphics, promotional copy, and campaign variations."] }
