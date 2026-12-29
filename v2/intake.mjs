@@ -52,9 +52,10 @@ export function buildLead(d) {
 }
 
 // Saves the lead without holding up the text: keepalive lets the request finish while the messaging app opens.
+// Sent as text/plain so the browser skips the CORS preflight (the intake function reads the body as JSON either way).
 export function saveLead(d) {
   try {
-    return fetch(LEAD_ENDPOINT, { method: "POST", keepalive: true, headers: { "Content-Type": "application/json" }, body: JSON.stringify(buildLead(d)) }).catch(() => null);
+    return fetch(LEAD_ENDPOINT, { method: "POST", keepalive: true, headers: { "Content-Type": "text/plain;charset=UTF-8" }, body: JSON.stringify(buildLead(d)) }).catch(() => null);
   } catch { return Promise.resolve(null); }
 }
 
